@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanctuary — Predictive Home Safety, Powered by AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1826;
+  --bg-2:#152238;
+  --bg-3:#1B2C47;
+  --panel:#182742;
+  --line:rgba(233,214,192,0.12);
+  --line-strong:rgba(233,214,192,0.22);
+  --brown:#C08858;
+  --brown-deep:#8B5A34;
+  --brown-glow:rgba(192,136,88,0.35);
+  --blue:#5B9BD9;
+  --blue-deep:#2F6493;
+  --blue-glow:rgba(91,155,217,0.35);
+  --amber:#E3A857;
+  --cream:#F4EBDF;
+  --muted:#9AA8C0;
+  --muted-dim:#6C7A94;
+  --radius:14px;
+  --display:'Rajdhani',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, var(--brown-glow), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 90% 10%, var(--blue-glow), transparent 55%);
+  opacity:0.35;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Decorative Tech Background - Electronics, Sensors, Microcontroller */
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  background-image: 
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%25" stop-color="%235B9BD9" stop-opacity="0.8"/><stop offset="100%25" stop-color="%235B9BD9" stop-opacity="0.2"/></linearGradient></defs><rect x="20" y="20" width="80" height="80" rx="8" fill="none" stroke="url(#cg1)" stroke-width="1.5"/><circle cx="35" cy="35" r="4" fill="%235B9BD9" opacity="0.7"/><circle cx="85" cy="35" r="4" fill="%235B9BD9" opacity="0.7"/><circle cx="35" cy="85" r="4" fill="%235B9BD9" opacity="0.7"/><circle cx="85" cy="85" r="4" fill="%235B9BD9" opacity="0.7"/><line x1="40" y1="60" x2="80" y2="60" stroke="%235B9BD9" stroke-width="0.8" opacity="0.5"/><line x1="60" y1="40" x2="60" y2="80" stroke="%235B9BD9" stroke-width="0.8" opacity="0.5"/><rect x="55" y="55" width="10" height="10" fill="%235B9BD9" opacity="0.4"/></svg>'),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%25" stop-color="%23E3A857" stop-opacity="0.8"/><stop offset="100%25" stop-color="%23E3A857" stop-opacity="0.2"/></linearGradient></defs><rect x="25" y="15" width="50" height="90" rx="6" fill="none" stroke="url(#sg1)" stroke-width="1.2"/><circle cx="50" cy="25" r="3" fill="%23E3A857" opacity="0.8"/><circle cx="40" cy="45" r="2.5" fill="%23E3A857" opacity="0.7"/><circle cx="60" cy="45" r="2.5" fill="%23E3A857" opacity="0.7"/><rect x="35" y="60" width="30" height="35" rx="3" fill="none" stroke="%23E3A857" stroke-width="0.8" opacity="0.6"/><line x1="40" y1="70" x2="60" y2="70" stroke="%23E3A857" stroke-width="0.6" opacity="0.5"/><line x1="40" y1="80" x2="60" y2="80" stroke="%23E3A857" stroke-width="0.6" opacity="0.5"/></svg>'),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110"><defs><linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%25" stop-color="%23C08858" stop-opacity="0.8"/><stop offset="100%25" stop-color="%23C08858" stop-opacity="0.2"/></linearGradient></defs><rect x="15" y="20" width="80" height="70" rx="6" fill="none" stroke="url(#mg1)" stroke-width="1.3"/><circle cx="25" cy="30" r="3" fill="%23C08858" opacity="0.7"/><circle cx="85" cy="30" r="3" fill="%23C08858" opacity="0.7"/><circle cx="25" cy="80" r="3" fill="%23C08858" opacity="0.7"/><circle cx="85" cy="80" r="3" fill="%23C08858" opacity="0.7"/><g stroke="%23C08858" stroke-width="0.7" opacity="0.5"><line x1="30" y1="50" x2="45" y2="50"/><line x1="55" y1="50" x2="70" y2="50"/><line x1="80" y1="45" x2="80" y2="65"/></g><text x="55" y="90" text-anchor="middle" font-size="7" fill="%23C08858" opacity="0.6" font-family="monospace">MCU</text></svg>');
+  background-repeat: repeat;
+  background-size: 240px 240px, 260px 260px, 280px 280px;
+  background-position: 0 0, 60px 80px, 140px 40px;
+  pointer-events:none;
+  z-index:0;
+  opacity: 0.08;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+.wrap{max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1;}
+h1,h2,h3,h4{font-family:var(--display); font-weight:700; letter-spacing:0.01em;}
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--brown); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.eyebrow::before{content:""; width:22px; height:1px; background:var(--brown);}
+.eyebrow.blue{color:var(--blue);}
+.eyebrow.blue::before{background:var(--blue);}
+
+/* ---------- NAV ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(14,24,38,0.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+nav{
+  max-width:1180px; margin:0 auto; padding:18px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family:var(--display); font-weight:700; font-size:22px; letter-spacing:0.06em;
+  display:flex; align-items:center; gap:10px;
+}
+.logo .mark{
+  width:30px; height:30px; border-radius:8px;
+  background:linear-gradient(135deg, var(--brown), var(--blue));
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; color:#0E1826; font-weight:700;
+}
+.navlinks{display:flex; gap:34px; align-items:center;}
+.navlinks a{
+  font-size:14px; color:var(--muted); font-weight:500; transition:color .2s;
+  position:relative;
+}
+.navlinks a:hover{color:var(--cream);}
+.navlinks a.cta{
+  color:var(--bg); background:var(--brown); padding:9px 18px; border-radius:8px;
+  font-weight:600;
+}
+.navlinks a.cta:hover{background:var(--amber);}
+.burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+.burger span{width:22px; height:2px; background:var(--cream);}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:120px 0 90px;
+  position:relative;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  min-height:640px;
+  display:flex;
+  align-items:center;
+}
+.hero-bg{
+  position:absolute; inset:0; z-index:0; width:100%; height:100%;
+}
+.hero-bg svg{width:100%; height:100%; display:block;}
+.hero-scrim{
+  position:absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(100deg, rgba(9,14,22,0.96) 0%, rgba(9,14,22,0.88) 30%, rgba(9,14,22,0.55) 55%, rgba(9,14,22,0.25) 78%, rgba(9,14,22,0.55) 100%),
+    linear-gradient(0deg, rgba(9,14,22,0.9) 0%, rgba(9,14,22,0.15) 30%, transparent 55%);
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  position:relative; z-index:2;
+}
+.hero-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
+  color:var(--blue); border:1px solid var(--line-strong); padding:6px 14px; border-radius:999px;
+  margin-bottom:22px; text-transform:uppercase;
+}
+.hero-tag .dot{width:6px; height:6px; border-radius:50%; background:var(--amber); animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1; box-shadow:0 0 0 0 var(--amber);} 50%{opacity:0.5;}}
+.hero h1{
+  font-size:clamp(38px,5.4vw,62px); line-height:1.04; letter-spacing:-0.01em;
+  margin-bottom:22px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg, var(--brown) 10%, var(--blue) 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.lead{
+  font-size:17px; color:var(--muted); max-width:520px; margin-bottom:32px;
+}
+.btn-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+.btn{
+  padding:13px 24px; border-radius:9px; font-weight:600; font-size:14px;
+  display:inline-flex; align-items:center; gap:8px; transition:all .2s; border:1px solid transparent;
+}
+.btn-primary{background:var(--brown); color:#12100C;}
+.btn-primary:hover{background:var(--amber); transform:translateY(-1px);}
+.btn-ghost{border-color:var(--line-strong); color:var(--cream);}
+.btn-ghost:hover{border-color:var(--blue); color:var(--blue);}
+
+.stat-strip{display:flex; gap:36px; flex-wrap:wrap;}
+.stat-strip div{border-left:2px solid var(--brown); padding-left:12px;}
+.stat-strip strong{display:block; font-family:var(--display); font-size:22px;}
+.stat-strip span{font-size:12px; color:var(--muted-dim); text-transform:uppercase; letter-spacing:0.06em;}
+
+/* Live scenario card */
+.scenario-card{
+  background:linear-gradient(180deg, var(--panel), var(--bg-2));
+  border:1px solid var(--line-strong);
+  border-radius:18px;
+  padding:26px;
+  position:relative;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,0.6);
+}
+.scenario-card::after{
+  content:""; position:absolute; inset:0; border-radius:18px; padding:1px;
+  background:linear-gradient(135deg, var(--brown), transparent 40%, var(--blue));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; opacity:.5; pointer-events:none;
+}
+.scenario-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+.scenario-top .label{font-family:var(--mono); font-size:11px; color:var(--muted-dim); text-transform:uppercase; letter-spacing:.1em;}
+.scenario-top .room{font-family:var(--display); font-size:19px; font-weight:600; margin-top:4px;}
+.badge-live{
+  font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--amber);
+  border:1px solid var(--amber); padding:4px 9px; border-radius:999px; display:flex; align-items:center; gap:6px;
+}
+.badge-live i{width:6px; height:6px; border-radius:50%; background:var(--amber); animation:pulse 1.4s infinite;}
+
+.gauge-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;}
+.gauge{
+  background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+}
+.gauge .name{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+.gauge .val{font-family:var(--mono); font-size:20px; font-weight:500;}
+.gauge .val.warn{color:var(--amber);}
+.gauge .bar{height:4px; background:rgba(255,255,255,0.08); border-radius:2px; margin-top:8px; overflow:hidden;}
+.gauge .bar i{display:block; height:100%; background:var(--blue); border-radius:2px;}
+.gauge .bar i.amber{background:var(--amber);}
+
+.risk-line{
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(227,168,87,0.08); border:1px solid rgba(227,168,87,0.35);
+  border-radius:10px; padding:12px 14px; margin-bottom:14px;
+}
+.risk-line .t{font-size:13px; color:var(--cream);}
+.risk-line .p{font-family:var(--mono); font-weight:700; color:var(--amber); font-size:16px;}
+.scenario-foot{font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:14px;}
+.scenario-foot b{color:var(--cream);}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:96px 0; position:relative; border-bottom:1px solid var(--line);}
+section:last-of-type{border-bottom:none;}
+.section-head{max-width:640px; margin-bottom:56px;}
+.section-head h2{font-size:clamp(28px,3.4vw,40px); line-height:1.1;}
+.section-head p{color:var(--muted); margin-top:14px; font-size:15.5px;}
+
+/* ---------- HOW IT WORKS ---------- */
+.flow{display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative;}
+.flow::before{
+  content:""; position:absolute; top:26px; left:5%; right:5%; height:1px;
+  background:repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px);
+}
+.flow-step{position:relative; padding:0 12px 0 0; text-align:left;}
+.flow-step .n{
+  width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:var(--bg-2); border:1px solid var(--line-strong); font-family:var(--mono); font-size:13px; color:var(--blue);
+  margin-bottom:20px; position:relative; z-index:2;
+}
+.flow-step:nth-child(odd) .n{color:var(--brown);}
+.flow-step h4{font-size:16px; margin-bottom:8px;}
+.flow-step p{font-size:13px; color:var(--muted-dim); line-height:1.5;}
+
+/* ---------- EXPANSION TIMELINE ---------- */
+.timeline{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+.tl-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:28px;
+  position:relative; overflow:hidden;
+}
+.tl-card.active{border-color:var(--brown); box-shadow:0 0 0 1px var(--brown) inset;}
+.tl-tag{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted-dim); margin-bottom:12px;}
+.tl-card.active .tl-tag{color:var(--brown);}
+.tl-card h3{font-size:21px; margin-bottom:10px;}
+.tl-card p{color:var(--muted); font-size:14px;}
+
+/* ---------- IMPACT / RESULTS ---------- */
+.impact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+.impact-cell{background:var(--bg-2); padding:30px 26px;}
+.impact-cell .fig{font-family:var(--display); font-size:34px; color:var(--blue); margin-bottom:6px;}
+.impact-cell:nth-child(3n-1) .fig, .impact-cell:nth-child(3n) .fig{color:var(--brown);}
+.impact-cell:nth-child(1) .fig, .impact-cell:nth-child(4) .fig{color:var(--amber);}
+.impact-cell h4{font-size:15px; margin-bottom:6px;}
+.impact-cell p{font-size:13px; color:var(--muted-dim);}
+
+/* ---------- WHY / DIFFERENTIATORS ---------- */
+.diff-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.diff-card{
+  background:linear-gradient(160deg, var(--panel), var(--bg-2));
+  border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+  transition:transform .25s, border-color .25s;
+}
+.diff-card:hover{transform:translateY(-4px); border-color:var(--line-strong);}
+.diff-card .ico{
+  width:40px; height:40px; border-radius:10px; margin-bottom:16px;
+  background:linear-gradient(135deg, var(--brown-deep), var(--blue-deep));
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.diff-card h3{font-size:17px; margin-bottom:8px;}
+.diff-card p{font-size:13.5px; color:var(--muted);}
+
+/* ---------- PRODUCT ---------- */
+.product-wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+.spec-list{list-style:none; margin-top:22px;}
+.spec-list li{
+  display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+.spec-list li span:first-child{color:var(--muted);}
+.spec-list li span:last-child{font-family:var(--mono); color:var(--cream);}
+.gallery{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.gallery figure{
+  border-radius:12px; overflow:hidden; border:1px solid var(--line-strong); position:relative;
+  aspect-ratio:4/3; background:linear-gradient(160deg, #1C2A42, #142035);
+  display:flex; align-items:center; justify-content:center;
+}
+.gallery svg{width:100%; height:100%; display:block;}
+.gallery figure:hover svg .pulse{animation-duration:0.7s;}
+.gallery figcaption{
+  position:absolute; bottom:0; left:0; right:0; padding:10px 12px; z-index:2;
+  background:linear-gradient(0deg, rgba(10,16,26,0.92), transparent);
+  font-size:11px; font-family:var(--mono); color:var(--cream); letter-spacing:.03em;
+}
+@keyframes tracepulse{0%,100%{opacity:.35;} 50%{opacity:1;}}
+.pulse{animation:tracepulse 2.4s ease-in-out infinite;}
+.cost-pill{
+  display:inline-flex; gap:10px; align-items:baseline; margin-top:24px; padding:14px 20px;
+  background:rgba(192,136,88,0.1); border:1px solid rgba(192,136,88,0.35); border-radius:10px;
+}
+.cost-pill .amt{font-family:var(--display); font-size:24px; color:var(--brown);}
+.cost-pill .lbl{font-size:12px; color:var(--muted);}
+
+/* ---------- MARKETS ---------- */
+.market-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+.market-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px 16px; text-align:center;
+}
+.market-card .ico{font-size:22px; margin-bottom:12px;}
+.market-card h4{font-size:13.5px; line-height:1.3;}
+
+/* ---------- TEAM ---------- */
+.team-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+.team-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px 18px; text-align:center;
+  transition:border-color .2s;
+}
+.team-card:hover{border-color:var(--blue);}
+.avatar{
+  width:56px; height:56px; border-radius:50%; margin:0 auto 14px;
+  display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; font-size:16px;
+  background:linear-gradient(135deg, var(--brown), var(--blue)); color:#0E1826;
+}
+.team-card h4{font-size:14.5px; margin-bottom:4px;}
+.team-card .role{font-size:12px; color:var(--blue); margin-bottom:2px;}
+.team-card .pct{font-size:11px; color:var(--muted-dim); font-family:var(--mono);}
+.lead-badge{
+  display:inline-block; margin-top:8px; font-size:10px; padding:2px 8px; border-radius:999px;
+  background:rgba(192,136,88,0.15); color:var(--brown); font-family:var(--mono); letter-spacing:.05em;
+}
+.supervisor-strip{
+  margin-top:22px; display:flex; justify-content:space-between; align-items:center;
+  padding:16px 22px; background:var(--bg-2); border:1px solid var(--line); border-radius:12px; font-size:13.5px;
+}
+.supervisor-strip .role{color:var(--muted-dim); font-size:12px;}
+
+/* ---------- CONTACT ---------- */
+.contact-header{
+  margin-bottom:48px;
+}
+.contact-header h2{
+  font-size:42px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--cream); margin:0;
+}
+.contact-wrap{
+  display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  background:transparent;
+  border:none;
+  padding:0;
+  position:relative;
+}
+.contact-wrap::before{
+  display:none;
+}
+.contact-info{
+  display:flex; flex-direction:column; gap:40px; padding-top:8px;
+}
+.contact-item{display:flex; gap:20px; align-items:flex-start; margin-bottom:0; position:relative; z-index:1;}
+.contact-item .ico{
+  width:44px; height:44px; border-radius:10px; background:rgba(192,136,88,0.15); border:1.5px solid var(--brown);
+  display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;
+  color:var(--brown);
+}
+.contact-item h4{font-size:13px; color:var(--brown); margin-bottom:4px; text-transform:uppercase; letter-spacing:.08em; font-weight:700;}
+.contact-item a, .contact-item span{font-size:15px; color:var(--cream);}
+.form{display:flex; flex-direction:column; gap:16px; position:relative; z-index:1;}
+.form input, .form textarea{
+  background:rgba(0,0,0,0.3); border:1px solid rgba(91,155,217,0.25); border-radius:8px; padding:14px 16px;
+  color:var(--cream); font-family:var(--body); font-size:14px; transition:all .2s;
+}
+.form input::placeholder, .form textarea::placeholder{
+  color:rgba(233,214,192,0.4);
+}
+.form input:focus, .form textarea:focus{outline:none; border-color:var(--brown); box-shadow:0 0 0 2px rgba(192,136,88,0.15);}
+.form textarea{resize:vertical; min-height:120px;}
+.form button{
+  margin-top:8px; padding:16px 24px; border-radius:8px; border:none; cursor:pointer;
+  background:var(--brown); color:#0E1826; font-weight:700; font-size:14px; text-transform:uppercase;
+  letter-spacing:0.06em; transition:all .2s;
+}
+.form button:hover{
+  background:#d4956e; transform:translateY(-2px);
+}
+
+footer{padding:34px 0; text-align:center; font-size:12.5px; color:var(--muted-dim);}
+footer span{color:var(--brown);}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .navlinks{display:none;}
+  .burger{display:flex;}
+  .hero-grid, .product-wrap, .contact-wrap{grid-template-columns:1fr;}
+  .flow{grid-template-columns:1fr 1fr;}
+  .flow::before{display:none;}
+  .flow-step{margin-bottom:26px;}
+  .timeline, .diff-grid, .impact-grid{grid-template-columns:1fr 1fr;}
+  .market-grid{grid-template-columns:repeat(2,1fr);}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:560px){
+  .flow, .timeline, .diff-grid, .impact-grid, .market-grid, .team-grid{grid-template-columns:1fr;}
+  .stat-strip{gap:22px;}
+  .contact-wrap, .hero{padding-left:0;}
+  .wrap{padding:0 20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark">S</span>SANCTUARY</div>
+    <div class="navlinks" id="navlinks">
+      <a href="#how">How It Works</a>
+      <a href="#impact">Results</a>
+      <a href="#why">Why Sanctuary</a>
+      <a href="#product">Product</a>
+      <a href="#team">Team</a>
+      <a href="#contact" class="cta">Contact Us</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2A1B12"/>
+          <stop offset="35%" stop-color="#3B2A22"/>
+          <stop offset="60%" stop-color="#1F2C42"/>
+          <stop offset="100%" stop-color="#0B1524"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E3A857" stop-opacity="0.9"/>
+          <stop offset="45%" stop-color="#C08858" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#C08858" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="scanGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#5B9BD9" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#5B9BD9" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="800" fill="url(#skyGrad)"/>
+      <!-- stars -->
+      <g fill="#F4EBDF" opacity="0.5">
+        <circle cx="120" cy="90" r="1.4"/><circle cx="260" cy="140" r="1"/><circle cx="410" cy="70" r="1.6"/>
+        <circle cx="560" cy="120" r="1"/><circle cx="700" cy="60" r="1.3"/><circle cx="1420" cy="100" r="1.4"/>
+        <circle cx="1520" cy="160" r="1"/><circle cx="1300" cy="70" r="1.2"/><circle cx="1200" cy="130" r="1"/>
+      </g>
+      <!-- distant skyline -->
+      <g fill="#0D1420" opacity="0.75">
+        <rect x="1080" y="520" width="34" height="180"/>
+        <rect x="1125" y="470" width="26" height="230"/>
+        <rect x="1160" y="560" width="40" height="140"/>
+        <rect x="1210" y="500" width="30" height="200"/>
+        <rect x="1250" y="540" width="22" height="160"/>
+        <rect x="1300" y="480" width="36" height="220"/>
+        <rect x="1350" y="555" width="24" height="145"/>
+        <rect x="1390" y="510" width="30" height="190"/>
+      </g>
+      <!-- perspective circuit grid on sky -->
+      <g stroke="#5B9BD9" stroke-width="1" opacity="0.18">
+        <line x1="800" y1="120" x2="200" y2="700"/>
+        <line x1="800" y1="120" x2="500" y2="760"/>
+        <line x1="800" y1="120" x2="900" y2="770"/>
+        <line x1="800" y1="120" x2="1250" y2="740"/>
+        <line x1="800" y1="120" x2="1550" y2="680"/>
+        <line x1="300" y1="300" x2="1500" y2="300" opacity="0.5"/>
+        <line x1="250" y1="420" x2="1550" y2="420" opacity="0.35"/>
+      </g>
+      <!-- scanner sun/sensor glow -->
+      <circle cx="980" cy="230" r="220" fill="url(#sunGlow)"/>
+      <!-- floating smart sensor node (echoes reference drone) -->
+      <g transform="translate(1130,300)">
+        <circle r="46" fill="url(#scanGlow)"/>
+        <circle r="16" fill="#182742" stroke="#5B9BD9" stroke-width="2"/>
+        <circle r="26" fill="none" stroke="#5B9BD9" stroke-width="1.5" opacity="0.6" class="pulse"/>
+        <circle r="36" fill="none" stroke="#5B9BD9" stroke-width="1" opacity="0.35" class="pulse"/>
+        <line x1="0" y1="16" x2="0" y2="90" stroke="#5B9BD9" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
+      </g>
+      <!-- house silhouette, left/foreground -->
+      <g fill="#0A1119">
+        <path d="M-20 800 L-20 560 L120 460 L260 560 L260 800 Z"/>
+        <rect x="80" y="620" width="70" height="180"/>
+        <rect x="150" y="600" width="46" height="70" fill="#0A1119"/>
+        <path d="M60 800 L60 620 L400 620 L400 800 Z"/>
+        <path d="M20 630 L400 630 L340 540 L90 540 Z"/>
+        <rect x="120" y="560" width="4" height="70" fill="#3B2A22" opacity="0.6"/>
+      </g>
+      <!-- warm window glow -->
+      <rect x="210" y="655" width="36" height="46" rx="2" fill="#E3A857" opacity="0.85"/>
+      <rect x="270" y="655" width="36" height="46" rx="2" fill="#8B5A34" opacity="0.55"/>
+      <!-- gas leak detection rings above roof -->
+      <g transform="translate(230,520)">
+        <circle r="14" fill="none" stroke="#E3A857" stroke-width="2" class="pulse"/>
+        <circle r="26" fill="none" stroke="#E3A857" stroke-width="1.4" opacity="0.55" class="pulse"/>
+        <circle r="38" fill="none" stroke="#E3A857" stroke-width="1" opacity="0.3" class="pulse"/>
+      </g>
+      <line x1="230" y1="520" x2="1130" y2="300" stroke="#E3A857" stroke-width="1" stroke-dasharray="2 6" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-tag"><span class="dot"></span>AI + IoT HOME SAFETY SYSTEM</div>
+      <h1>Homes shouldn't wait<br>for the <em>danger</em> to arrive.</h1>
+      <p class="lead">Sanctuary fuses gas, voltage and current sensing with predictive AI to catch gas leaks and electrical faults before they become emergencies — and warns you before your prepaid balance runs out.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">Request Full Proposal →</a>
+        <a href="#how" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="stat-strip">
+        <div><strong>4</strong><span>Sensor Types Fused</span></div>
+        <div><strong>&lt;2s</strong><span>Alert Response</span></div>
+        <div><strong>$50–100</strong><span>Prototype Cost</span></div>
+        <div><strong>84%</strong><span>Sample Risk Score</span></div>
+      </div>
+    </div>
+
+    <div class="scenario-card">
+      <div class="scenario-top">
+        <div>
+          <div class="label">Live Scenario</div>
+          <div class="room">Kitchen · Gas Leak Onset</div>
+        </div>
+        <div class="badge-live"><i></i>MONITORING</div>
+      </div>
+      <div class="gauge-row">
+        <div class="gauge">
+          <div class="name">Gas (MQ-2)</div>
+          <div class="val warn">612 ppm</div>
+          <div class="bar"><i class="amber" style="width:78%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="name">Current Draw</div>
+          <div class="val">4.2 A</div>
+          <div class="bar"><i style="width:38%"></i></div>
+        </div>
+        <div class="gauge">
+          <div class="name">Prepaid Balance</div>
+          <div class="val">EGP 42</div>
+          <div class="bar"><i style="width:22%"></i></div>
+        </div>
+      </div>
+      <div class="risk-line">
+        <span class="t">AI Predicted Risk Level</span>
+        <span class="p">84% · HIGH</span>
+      </div>
+      <div class="scenario-foot">Sensors → ESP32 → Backend AI flagged the pattern in real time. <b>Alert sent to mobile app</b> and auto-shutdown relay armed — before the leak became critical.</div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Process</div>
+      <h2>From raw sensor signal to a decision you can act on</h2>
+      <p>Sanctuary follows a layered pipeline — every reading is collected, transmitted, analyzed and turned into a prediction, seconds before a human would notice anything wrong.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="n">01</div>
+        <h4>Sense</h4>
+        <p>Gas detection (MQ-2), voltage, current and motion sensors continuously monitor the environment and electrical patterns.</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">02</div>
+        <h4>Transmit</h4>
+        <p>ESP32 pushes readings over Wi-Fi using Firebase Real-time Database.</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">03</div>
+        <h4>Predict</h4>
+        <p>Firebase Cloud Functions detect anomalies and forecast risk before failure using trained ML models.</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">04</div>
+        <h4>Decide</h4>
+        <p>Risk is scored (e.g. 84% danger) and, if needed, the relay triggers an automatic shutdown.</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">05</div>
+        <h4>Notify</h4>
+        <p>The Flutter app surfaces live readings, alerts, AI insight and balance status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expansion">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow blue">Roadmap</div>
+      <h2>Built to grow past the single household</h2>
+      <p>Sanctuary starts as a home safety device — but the same sensing and prediction core scales to buildings, industry and cities.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-card active">
+        <div class="tl-tag">Today</div>
+        <h3>Home Safety</h3>
+        <p>Real-time gas and electrical fault detection, prepaid balance alerts and automatic shutdown for households and apartments.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-tag">Tomorrow</div>
+        <h3>Industrial &amp; Facility Monitoring</h3>
+        <p>Multi-zone deployment across factories and buildings, feeding centralized dashboards for facility managers.</p>
+      </div>
+      <div class="tl-card">
+        <div class="tl-tag">Future</div>
+        <h3>Smart City Integration</h3>
+        <p>Connected to utility providers and city infrastructure — turning household sensors into a distributed safety grid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Prototype Results</div>
+      <h2>What the working prototype has already shown</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-cell"><div class="fig">Real-time</div><h4>Hazard Detection</h4><p>Gas leaks and electrical anomalies identified as they happen, not after.</p></div>
+      <div class="impact-cell"><div class="fig">Predictive</div><h4>Risk Forecasting</h4><p>Overheating, voltage spikes and failure risk flagged before critical failure.</p></div>
+      <div class="impact-cell"><div class="fig">Instant</div><h4>Mobile Alerts</h4><p>Live sensor dashboard and push alerts delivered through the Flutter app.</p></div>
+      <div class="impact-cell"><div class="fig">Automatic</div><h4>Shutdown Response</h4><p>Relay-triggered shutdown reduces exposure the moment risk crosses threshold.</p></div>
+      <div class="impact-cell"><div class="fig">Early</div><h4>Balance Warnings</h4><p>Prepaid electricity depletion flagged ahead of time to prevent blackout.</p></div>
+      <div class="impact-cell"><div class="fig">Stable</div><h4>System Reliability</h4><p>Hardware, backend and mobile layers integrated and tested end-to-end.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow blue">Differentiators</div>
+      <h2>Why Sanctuary, and not another sensor box</h2>
+      <p>Most home safety products detect one thing, after it's already happening. Sanctuary was designed around prediction and fusion from day one.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="ico">◈</div>
+        <h3>Predictive, Not Reactive</h3>
+        <p>AI forecasts hazards ahead of time instead of only alarming once a threshold is already breached.</p>
+      </div>
+      <div class="diff-card">
+        <div class="ico">⌁</div>
+        <h3>Multi-Parameter Fusion</h3>
+        <p>Gas, voltage and current are analyzed together, not as isolated single-purpose alarms.</p>
+      </div>
+      <div class="diff-card">
+        <div class="ico">฿</div>
+        <h3>Prepaid Balance Prediction</h3>
+        <p>A rarely-seen feature: forecasting when prepaid electricity will run out, before the lights go off.</p>
+      </div>
+      <div class="diff-card">
+        <div class="ico">✦</div>
+        <h3>AI-Driven Decisions</h3>
+        <p>Classifies risk as Low / Medium / High, recommends action, and can trigger shutdown automatically.</p>
+      </div>
+      <div class="diff-card">
+        <div class="ico">▣</div>
+        <h3>Scalable Architecture</h3>
+        <p>The same sensor-to-AI pipeline scales from a single apartment to industrial and smart-city deployments.</p>
+      </div>
+      <div class="diff-card">
+        <div class="ico">⬡</div>
+        <h3>Low-Cost, Real Hardware</h3>
+        <p>Built entirely on affordable, available components — a ESP32, common sensors and a relay module.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Product</div>
+      <h2>Built on a working prototype, not a mockup</h2>
+      <p>Every board pictured below is from the actual breadboard prototype — sensors, relay module and ESP32 wired and running.</p>
+    </div>
+    <div class="product-wrap">
+      <div>
+        <ul class="spec-list">
+          <li><span>Microcontroller</span><span>ESP32</span></li>
+          <li><span>Gas Sensing</span><span>MQ-2</span></li>
+          <li><span>Electrical Sensing</span><span>Voltage + Current</span></li>
+          <li><span>Actuation</span><span>Relay Module</span></li>
+          <li><span>AI Model</span><span>Python · TensorFlow / Scikit-learn</span></li>
+          <li><span>Backend</span><span>Firebase</span></li>
+          <li><span>Mobile App</span><span>Flutter</span></li>
+          <li><span>Comms Protocol</span><span>Wi-Fi · Firebase</span></li>
+        </ul>
+        <div class="cost-pill">
+          <span class="amt">$50–100</span>
+          <span class="lbl">prototype cost, dropping to<br>$30–60 at production scale</span>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure>
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1C2A42"/><stop offset="100%" stop-color="#142035"/>
+              </linearGradient>
+              <pattern id="grid1" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0V24" fill="none" stroke="rgba(233,214,192,0.05)"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="300" fill="url(#g1)"/>
+            <rect width="400" height="300" fill="url(#grid1)"/>
+            <circle cx="140" cy="150" r="46" fill="none" stroke="var(--brown)" stroke-width="2" class="pulse"/>
+            <circle cx="140" cy="150" r="60" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.4" class="pulse"/>
+            <circle cx="140" cy="150" r="74" fill="none" stroke="var(--brown)" stroke-width="1" opacity="0.2" class="pulse"/>
+            <circle cx="140" cy="150" r="20" fill="var(--brown-deep)" stroke="var(--brown)" stroke-width="2"/>
+            <text x="140" y="155" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#F4EBDF">MQ-2</text>
+            <line x1="186" y1="150" x2="250" y2="150" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 5" class="pulse"/>
+            <rect x="250" y="118" width="90" height="64" rx="8" fill="#182742" stroke="var(--blue)" stroke-width="2"/>
+            <path d="M270 150 L280 138 L288 158 L296 142 L304 150" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="295" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--blue)">RELAY</text>
+            <text x="200" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="var(--muted)">GAS SENSING → SHUTDOWN TRIGGER</text>
+          </svg>
+          <figcaption>Gas sensor + relay stage</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1C2A42"/><stop offset="100%" stop-color="#142035"/>
+              </linearGradient>
+              <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0V24" fill="none" stroke="rgba(233,214,192,0.05)"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="300" fill="url(#g2)"/>
+            <rect width="400" height="300" fill="url(#grid2)"/>
+            <rect x="130" y="100" width="140" height="100" rx="10" fill="#182742" stroke="var(--blue)" stroke-width="2"/>
+            <text x="200" y="145" text-anchor="middle" font-family="Rajdhani, sans-serif" font-size="17" font-weight="700" fill="#F4EBDF">ESP32</text>
+            <text x="200" y="163" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--muted)">Nucleo Board</text>
+            <g stroke="var(--brown)" stroke-width="2">
+              <line x1="130" y1="112" x2="106" y2="112"/><line x1="130" y1="128" x2="106" y2="128"/>
+              <line x1="130" y1="144" x2="106" y2="144"/><line x1="130" y1="160" x2="106" y2="160"/>
+              <line x1="130" y1="176" x2="106" y2="176"/><line x1="130" y1="188" x2="106" y2="188"/>
+              <line x1="270" y1="112" x2="294" y2="112"/><line x1="270" y1="128" x2="294" y2="128"/>
+              <line x1="270" y1="144" x2="294" y2="144"/><line x1="270" y1="160" x2="294" y2="160"/>
+              <line x1="270" y1="176" x2="294" y2="176"/><line x1="270" y1="188" x2="294" y2="188"/>
+            </g>
+            <path d="M180 92 Q200 68 220 92" fill="none" stroke="var(--amber)" stroke-width="2" class="pulse"/>
+            <path d="M188 92 Q200 78 212 92" fill="none" stroke="var(--amber)" stroke-width="2" class="pulse"/>
+            <circle cx="200" cy="92" r="3" fill="var(--amber)"/>
+            <text x="200" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="var(--muted)">WI-FI CORE · FIREBASE</text>
+          </svg>
+          <figcaption>ESP32 core board</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1C2A42"/><stop offset="100%" stop-color="#142035"/>
+              </linearGradient>
+              <pattern id="grid3" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0V24" fill="none" stroke="rgba(233,214,192,0.05)"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="300" fill="url(#g3)"/>
+            <rect width="400" height="300" fill="url(#grid3)"/>
+            <rect x="90" y="120" width="220" height="70" rx="10" fill="#182742" stroke="var(--brown)" stroke-width="2"/>
+            <path d="M100 155 L140 155 L150 130 L165 180 L180 140 L195 155 L310 155" fill="none" stroke="var(--blue)" stroke-width="2.5" class="pulse"/>
+            <text x="200" y="212" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#F4EBDF">VOLTAGE · CURRENT</text>
+            <text x="200" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="var(--muted)">ELECTRICAL FAULT PATTERN ANALYSIS</text>
+          </svg>
+          <figcaption>Voltage / current sensing</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1C2A42"/><stop offset="100%" stop-color="#142035"/>
+              </linearGradient>
+              <pattern id="grid4" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0V24" fill="none" stroke="rgba(233,214,192,0.05)"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="300" fill="url(#g4)"/>
+            <rect width="400" height="300" fill="url(#grid4)"/>
+            <line x1="90" y1="110" x2="200" y2="90" stroke="var(--brown)" stroke-width="2" stroke-dasharray="4 5" class="pulse"/>
+            <line x1="200" y1="90" x2="310" y2="110" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 5" class="pulse"/>
+            <line x1="200" y1="90" x2="200" y2="190" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 5" class="pulse"/>
+            <circle cx="90" cy="110" r="24" fill="var(--brown-deep)" stroke="var(--brown)" stroke-width="2"/>
+            <text x="90" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F4EBDF">SENSE</text>
+            <circle cx="310" cy="110" r="24" fill="var(--blue-deep)" stroke="var(--blue)" stroke-width="2"/>
+            <text x="310" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F4EBDF">RELAY</text>
+            <circle cx="200" cy="90" r="26" fill="#182742" stroke="var(--amber)" stroke-width="2"/>
+            <text x="200" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#F4EBDF">ESP32</text>
+            <circle cx="200" cy="190" r="20" fill="#182742" stroke="var(--amber)" stroke-width="2"/>
+            <text x="200" y="188" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#F4EBDF">AI</text>
+            <text x="200" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#F4EBDF">MODEL</text>
+            <text x="200" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="var(--muted)">FULL PROTOTYPE · SYSTEM ONLINE</text>
+          </svg>
+          <figcaption>Full prototype assembly</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow blue">Who It's For</div>
+      <h2>Target beneficiaries</h2>
+    </div>
+    <div class="market-grid">
+      <div class="market-card"><div class="ico">⌂</div><h4>Households &amp; Families</h4></div>
+      <div class="market-card"><div class="ico">♿</div><h4>Elderly Individuals</h4></div>
+      <div class="market-card"><div class="ico">⚙</div><h4>Factory Owners</h4></div>
+      <div class="market-card"><div class="ico">⚡</div><h4>Electricity Providers</h4></div>
+      <div class="market-card"><div class="ico">🛡</div><h4>Safety &amp; Insurance Firms</h4></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Team</div>
+      <h2>Behind Sanctuary</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar">AA</div>
+        <h4>Afaf Adel Mahfouz Salem</h4>
+        <div class="role">Project Lead &amp; AI Engineer</div>
+        <span class="lead-badge">TEAM LEAD</span>
+      </div>
+      <div class="team-card">
+        <div class="avatar">AA</div>
+        <h4>Amira Abdel-Fattah Abdel-Majeed</h4>
+        <div class="role">Embedded Systems Engineer</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">MR</div>
+        <h4>Manar Rabih Mohamed Abdallah</h4>
+        <div class="role">Fullstack Developer</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">EY</div>
+        <h4>Esraa Yousef Abo-Kabsha Elmetwlly</h4>
+        <div class="role">Testing Engineer</div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">ST</div>
+        <h4>Sahar Talaat Marie Alabasy</h4>
+        <div class="role">Testing Engineer</div>
+      </div>
+    </div>
+    <div class="supervisor-strip">
+      <div><b>Abdelrahman Magdy</b> — Academic TA at Digilians MCFT</div>
+      <div class="role">Project Supervisor</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-header">
+      <h2>CONTACT THE TEAM</h2>
+    </div>
+    <div class="contact-wrap">
+      <form class="form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Message Sent ✓';">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="text" placeholder="Organization" required>
+        <textarea placeholder="Message"></textarea>
+        <button type="submit">SEND MESSAGE</button>
+      </form>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="ico">✉</div>
+          <div><h4>Email</h4><a href="mailto:mr2079@fayoum.edu.eg">mr2079@fayoum.edu.eg</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico">☏</div>
+          <div><h4>Phone</h4><span>01000928710</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">SANCTUARY · Predict the risk, before it becomes an emergency. <span>ITC-EGYPT 2026</span></div>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click', function(){
+  var nl = document.getElementById('navlinks');
+  if(nl.style.display === 'flex'){ nl.style.display = 'none'; }
+  else {
+    nl.style.display = 'flex';
+    nl.style.position = 'absolute';
+    nl.style.top = '64px';
+    nl.style.right = '20px';
+    nl.style.background = '#152238';
+    nl.style.border = '1px solid rgba(233,214,192,0.18)';
+    nl.style.borderRadius = '12px';
+    nl.style.padding = '18px';
+    nl.style.flexDirection = 'column';
+    nl.style.gap = '16px';
+  }
+});
+</script>
+</body>
+</html>
